@@ -317,10 +317,8 @@ class Mise_ajourPage(Screen):
         conn = get_conn()
         cur = conn.cursor()
         cur.execute(
-            """UPDATE compte
-               SET Mois=?, Annee=?, Jdtravaille=?, Solde=?,
-                   Date
-               WHERE Mois=?""",
+            """UPDATE solde
+               SET Mois=?, Annee=?, Jdtravaille=?, Solde=?, Date=? WHERE Mois=?""",
             (
                 self.mois_dtt.text.strip(),
                 self.annee_.text.strip(),
